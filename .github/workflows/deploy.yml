@@ -25,9 +25,6 @@ jobs:
       - name: Setup mise
         uses: jdx/mise-action@v5.2.10
 
-      - name: Install tools
-        run: mise install
-
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
