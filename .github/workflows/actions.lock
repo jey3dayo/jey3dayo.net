@@ -11,7 +11,7 @@ workflows:
         - 'jdx/mise-action@v5.2.10'
     '.github/workflows/pr-insights-labeler.yml':
         - 'actions/checkout@v7.0.1'
-        - 'jey3dayo/pr-insights-labeler@v1.15.1'
+        - 'jey3dayo/pr-insights-labeler@v1.15.3'
 dependencies:
     'actions/checkout@v7.0.1':
         ref: 'v7.0.1'
@@ -23,8 +23,8 @@ dependencies:
         commit: 'sha1-90f833d396d0cc3674b631d2d225e306476c303a'
         owner_id: 216188
         repo_id: 738284564
-    'jey3dayo/pr-insights-labeler@v1.15.1':
-        ref: 'v1.15.1'
-        commit: 'sha1-19045111c0318d811e60d49706878074df2c3593'
+    'jey3dayo/pr-insights-labeler@v1.15.3':
+        ref: 'v1.15.3'
+        commit: 'sha1-d55f4738f80f1fd3cdc6476b89102952df41a288'
         owner_id: 16203828
         repo_id: 1076550331
