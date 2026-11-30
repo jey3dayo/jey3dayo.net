@@ -25,18 +25,10 @@ jobs:
       - name: Setup mise
         uses: jdx/mise-action@v5.2.10
 
-      - name: Install gh-actions-lock
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: mise install gh-actions-lock
-
       - name: Verify actions.lock
         env:
           GH_TOKEN: ${{ github.token }}
         run: mise run actions-lock:verify
-
-      - name: Install tools
-        run: mise install
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
