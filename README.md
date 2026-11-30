@@ -18,7 +18,7 @@ Astro と Cloudflare Workers Static Assets で構築した個人ポートフォ�
 - `/sitemap.xml` - サイトマップ
 
 > [!NOTE]
-> 検索エンジンのインデックス許可は本番オリジン（`https://jey3dayo.net`）のみです。それ以外のオリジンでは自動的に `noindex` が付与されます（`src/lib/site-indexing.ts`）。
+> ビルド時に解決したサイトオリジンが `https://jey3dayo.net` 以外の場合、生成する HTML に `noindex` を付けます。同じビルドを複数のドメインで配信すると、どのドメインでもこの設定が適用されます。
 
 ## コンテンツの更新箇所
 
@@ -65,7 +65,7 @@ pnpm env:encrypt
 - `pnpm format` - Biome で自動整形
 - `pnpm env:encrypt` - `.env` を暗号化
 - `pnpm env:decrypt` - `.env` を編集用に復号
-- `pnpm env:run -- <cmd>` - `dotenvx` 経由で任意のコマンドを実行
+- `pnpm run env:run <cmd>` - `dotenvx` 経由で任意のコマンドを実行
 
 ### 品質チェック・運用タスク（mise）
 
@@ -86,8 +86,6 @@ pnpm env:encrypt
 
 - コミット対象: `.env`（`dotenvx` で管理）
 - ローカル専用（Git 管理外）: `.env.keys`
-
-1Password 上の対応ドキュメントは `Dotfiles Automation` ボールト内の `.env.keys | apps-site` です（`.env.keys | dotfiles` とは別管理）。詳細は [docs/env-keys.md](docs/env-keys.md) を参照してください。
 
 現在の定義変数:
 
