@@ -8,6 +8,6 @@
   "desktop": ["Tauri"],
   "infrastructure": ["AWS", "Cloudflare", "Docker", "k3s"],
   "ops": ["GitHub Actions", "Datadog", "Sentry"],
-  "tools": ["Neovim", "mise", "Ghostty"],
+  "tools": ["Neovim", "mise", "Rex", "Ghostty"],
   "love": ["Coffee", "Granblue Fantasy", "League of Legends", "GUILTY GEAR XX ΛCORE and Xrd"]
 }
