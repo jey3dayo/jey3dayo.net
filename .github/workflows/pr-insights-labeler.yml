@@ -24,7 +24,7 @@ jobs:
           fetch-depth: 0
 
       - name: Apply PR Insights Labels
-        uses: jey3dayo/pr-insights-labeler@v1.15.3
+        uses: jey3dayo/pr-insights-labeler@v1.15.4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           file_size_limit: "100KB"
