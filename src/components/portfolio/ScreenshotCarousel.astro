@@ -4,9 +4,10 @@ import type { ImageMetadata } from "astro";
 interface Props {
   shots: { image: ImageMetadata; alt: string }[];
   label: string;
+  eager?: boolean;
 }
 
-const { shots, label } = Astro.props;
+const { shots, label, eager = false } = Astro.props;
 const [first] = shots;
 const hasMultiple = shots.length > 1;
 ---
@@ -36,7 +37,7 @@ const hasMultiple = shots.length > 1;
             width={shot.image.width}
             height={shot.image.height}
             alt={shot.alt}
-            loading="lazy"
+            loading={eager && index === 0 ? "eager" : "lazy"}
             decoding="async"
             class="size-full object-cover"
           />

@@ -57,6 +57,7 @@ const withScreenshots = works.filter((work) => work.data.screenshots.length > 0)
                 <ScreenshotCarousel
                   shots={work.data.screenshots}
                   label={`${work.data.title} のスクリーンショット`}
+                  eager={work.data.featured}
                 />
               </div>
             )}
