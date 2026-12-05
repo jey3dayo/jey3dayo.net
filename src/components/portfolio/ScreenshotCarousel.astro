@@ -52,7 +52,7 @@ const hasMultiple = shots.length > 1;
             data-carousel-toggle
             aria-pressed="false"
             aria-label="スクリーンショットの自動切り替えを停止"
-            class="carousel-toggle absolute left-0 grid size-6 place-items-center rounded-full text-muted-foreground outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring"
+            class="carousel-toggle absolute left-0 grid size-6 place-items-center rounded-full text-muted-foreground outline-hidden hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring"
           >
             <svg viewBox="0 0 12 12" aria-hidden="true" class="carousel-icon-pause size-3 fill-current">
               <rect x="2" y="1.5" width="3" height="9" rx="0.75"></rect>
@@ -68,7 +68,7 @@ const hasMultiple = shots.length > 1;
               data-carousel-dot
               aria-label={`${index + 1} / ${shots.length} 枚目を表示`}
               aria-current={index === 0 ? "true" : undefined}
-              class="carousel-dot grid size-6 place-items-center rounded-full outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
+              class="carousel-dot grid size-6 place-items-center rounded-full outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
             >
               <span class="carousel-dot-mark size-2 rounded-full bg-foreground"></span>
             </button>
