@@ -45,18 +45,35 @@ const hasMultiple = shots.length > 1;
       ))}
     </div>
     {hasMultiple && (
-      <div data-carousel-controls hidden class="mt-1 flex justify-center">
-        {shots.map((_, index) => (
+      <div class="relative mt-1 flex h-6 justify-center">
+        <div data-carousel-controls hidden class="contents">
           <button
             type="button"
-            data-carousel-dot
-            aria-label={`${index + 1} / ${shots.length} 枚目を表示`}
-            aria-current={index === 0 ? "true" : undefined}
-            class="carousel-dot grid size-6 place-items-center rounded-full outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
+            data-carousel-toggle
+            aria-pressed="false"
+            aria-label="スクリーンショットの自動切り替えを停止"
+            class="carousel-toggle absolute left-0 grid size-6 place-items-center rounded-full text-muted-foreground outline-none hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring"
           >
-            <span class="carousel-dot-mark size-2 rounded-full bg-foreground"></span>
+            <svg viewBox="0 0 12 12" aria-hidden="true" class="carousel-icon-pause size-3 fill-current">
+              <rect x="2" y="1.5" width="3" height="9" rx="0.75"></rect>
+              <rect x="7" y="1.5" width="3" height="9" rx="0.75"></rect>
+            </svg>
+            <svg viewBox="0 0 12 12" aria-hidden="true" class="carousel-icon-play size-3 fill-current">
+              <path d="M3 1.8v8.4a.6.6 0 0 0 .9.5l6.6-4.2a.6.6 0 0 0 0-1L3.9 1.3a.6.6 0 0 0-.9.5Z"></path>
+            </svg>
           </button>
-        ))}
+          {shots.map((_, index) => (
+            <button
+              type="button"
+              data-carousel-dot
+              aria-label={`${index + 1} / ${shots.length} 枚目を表示`}
+              aria-current={index === 0 ? "true" : undefined}
+              class="carousel-dot grid size-6 place-items-center rounded-full outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
+            >
+              <span class="carousel-dot-mark size-2 rounded-full bg-foreground"></span>
+            </button>
+          ))}
+        </div>
       </div>
     )}
   </div>
@@ -74,6 +91,11 @@ const hasMultiple = shots.length > 1;
 
   .carousel-slide[data-active="true"] {
     opacity: 1;
+  }
+
+  .carousel-toggle[aria-pressed="false"] .carousel-icon-play,
+  .carousel-toggle[aria-pressed="true"] .carousel-icon-pause {
+    display: none;
   }
 
   .carousel-dot-mark {
@@ -96,6 +118,14 @@ const hasMultiple = shots.length > 1;
     .carousel-dot:active .carousel-dot-mark {
       scale: 0.8;
     }
+
+    .carousel-toggle {
+      transition: color 150ms var(--ease-out-strong), scale 150ms var(--ease-out-strong);
+    }
+
+    .carousel-toggle:active {
+      scale: 0.9;
+    }
   }
 </style>
 
@@ -109,7 +139,8 @@ const hasMultiple = shots.length > 1;
     const slides = Array.from(root.querySelectorAll<HTMLElement>("[data-carousel-slide]"));
     const dots = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-carousel-dot]"));
     const viewport = root.querySelector<HTMLElement>("[data-carousel-viewport]");
-    if (slides.length < 2 || !viewport) return;
+    const toggle = root.querySelector<HTMLButtonElement>("[data-carousel-toggle]");
+    if (slides.length < 2 || !viewport || !toggle) return;
 
     let current = 0;
     let hovered = false;
@@ -133,12 +164,16 @@ const hasMultiple = shots.length > 1;
 
     const sync = () => {
       window.clearTimeout(timer);
+      const reducedMotion = reducedMotionQuery.matches;
       const paused = isAutoplayPaused({
         hovered,
         focused,
-        reducedMotion: reducedMotionQuery.matches,
+        reducedMotion,
         stopped,
+        documentHidden: document.hidden,
       });
+      toggle.hidden = reducedMotion;
+      toggle.setAttribute("aria-pressed", String(stopped));
       viewport.setAttribute("aria-live", paused ? "polite" : "off");
       if (paused) return;
       timer = window.setTimeout(() => {
@@ -151,9 +186,17 @@ const hasMultiple = shots.length > 1;
     dots.forEach((dot, dotIndex) => {
       dot.addEventListener("click", () => {
         stopped = true;
-        show(dotIndex);
         sync();
+        show(dotIndex);
       });
+    });
+    toggle.addEventListener("click", () => {
+      stopped = !stopped;
+      if (!stopped) {
+        hovered = false;
+        focused = false;
+      }
+      sync();
     });
     root.addEventListener("pointerenter", (event) => {
       if (event.pointerType !== "mouse") return;
@@ -176,10 +219,7 @@ const hasMultiple = shots.length > 1;
       sync();
     });
     reducedMotionQuery.addEventListener("change", sync);
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden) window.clearTimeout(timer);
-      else sync();
-    });
+    document.addEventListener("visibilitychange", sync);
 
     sync();
   }
