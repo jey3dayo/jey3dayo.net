@@ -1,9 +1,11 @@
 @import "tailwindcss";
 
 @custom-variant short (@media (max-height: 34rem));
-@custom-variant short-landscape (@media (max-height: 34rem) and (orientation: landscape));
-@custom-variant phone-tiny (@media (max-width: 22rem) and (max-height: 41rem));
+@custom-variant wide-short (
+  @media (min-aspect-ratio: 2 / 1) and (min-height: 21.25rem) and (max-height: 34rem)
+);
 @custom-variant phone-compact (@media (max-width: 40rem) and (max-height: 52rem));
+@custom-variant phone-tiny (@media (max-width: 20rem) and (max-height: 40rem));
 
 @font-face {
   font-family: "Manrope";
@@ -186,14 +188,18 @@
     );
 }
 
-html {
-  scroll-padding-top: 4.5rem;
+:root {
+  --anchor-offset: 4.5rem;
 }
 
-@media (max-width: 23rem) {
-  html {
-    scroll-padding-top: 6.5rem;
+@media (max-width: 23.25rem) {
+  :root {
+    --anchor-offset: 6.5rem;
   }
+}
+
+html {
+  scroll-padding-top: var(--anchor-offset);
 }
 
 @media (forced-colors: active) {
