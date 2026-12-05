@@ -1,10 +1,21 @@
 @import "tailwindcss";
 
 @custom-variant short (@media (max-height: 34rem));
-@custom-variant wide-short (
-  @media (min-aspect-ratio: 2 / 1) and (min-height: 21.25rem) and (max-height: 34rem)
-);
+@custom-variant wide-short {
+  @media (min-aspect-ratio: 2 / 1) and (min-height: 24rem) and (max-height: 34rem) and (
+      max-width: 2800px
+    ) {
+    @slot;
+  }
+
+  @media (min-aspect-ratio: 2 / 1) and (min-height: 25rem) and (max-height: 34rem) and (
+      min-width: 2801px
+    ) {
+    @slot;
+  }
+}
 @custom-variant phone-compact (@media (max-width: 40rem) and (max-height: 52rem));
+@custom-variant phone-low (@media (max-width: 40rem) and (max-height: 38rem));
 @custom-variant phone-tiny (@media (max-width: 20rem) and (max-height: 40rem));
 
 @font-face {
