@@ -1,0 +1,183 @@
+---
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  shots: { image: ImageMetadata; alt: string }[];
+  label: string;
+}
+
+const { shots, label } = Astro.props;
+const [first] = shots;
+const hasMultiple = shots.length > 1;
+---
+
+{first && (
+  <div
+    data-carousel
+    role="group"
+    aria-roledescription="カルーセル"
+    aria-label={label}
+  >
+    <div
+      data-carousel-viewport
+      class="carousel-viewport overflow-hidden rounded-lg border"
+      style={`aspect-ratio: ${first.image.width} / ${first.image.height}`}
+      aria-live="off"
+    >
+      {shots.map((shot, index) => (
+        <div
+          data-carousel-slide
+          data-active={index === 0}
+          aria-hidden={index === 0 ? undefined : "true"}
+          class="carousel-slide"
+        >
+          <img
+            src={shot.image.src}
+            width={shot.image.width}
+            height={shot.image.height}
+            alt={shot.alt}
+            loading="lazy"
+            decoding="async"
+            class="size-full object-cover"
+          />
+        </div>
+      ))}
+    </div>
+    {hasMultiple && (
+      <div class="mt-1 flex justify-center">
+        {shots.map((_, index) => (
+          <button
+            type="button"
+            data-carousel-dot
+            aria-label={`${index + 1} / ${shots.length} 枚目を表示`}
+            aria-current={index === 0 ? "true" : undefined}
+            class="carousel-dot grid size-6 place-items-center rounded-full outline-none focus-visible:ring-[3px] focus-visible:ring-ring"
+          >
+            <span class="carousel-dot-mark size-2 rounded-full bg-foreground"></span>
+          </button>
+        ))}
+      </div>
+    )}
+  </div>
+)}
+
+<style>
+  .carousel-viewport {
+    display: grid;
+  }
+
+  .carousel-slide {
+    grid-area: 1 / 1;
+    opacity: 0;
+  }
+
+  .carousel-slide[data-active="true"] {
+    opacity: 1;
+  }
+
+  .carousel-dot-mark {
+    opacity: 0.25;
+  }
+
+  .carousel-dot[aria-current="true"] .carousel-dot-mark {
+    opacity: 0.9;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .carousel-slide {
+      transition: opacity 400ms var(--ease-out-strong);
+    }
+
+    .carousel-dot-mark {
+      transition: opacity 150ms var(--ease-out-strong);
+    }
+
+    .carousel-dot:active .carousel-dot-mark {
+      scale: 0.8;
+    }
+  }
+</style>
+
+<script>
+  import { isAutoplayPaused, wrapIndex } from "../../lib/carousel";
+
+  const AUTOPLAY_INTERVAL_MS = 5000;
+  const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  function initCarousel(root: HTMLElement) {
+    const slides = Array.from(root.querySelectorAll<HTMLElement>("[data-carousel-slide]"));
+    const dots = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-carousel-dot]"));
+    const viewport = root.querySelector<HTMLElement>("[data-carousel-viewport]");
+    if (slides.length < 2 || !viewport) return;
+
+    let current = 0;
+    let hovered = false;
+    let focused = false;
+    let timer: number | undefined;
+
+    const show = (index: number) => {
+      current = wrapIndex(index, slides.length);
+      slides.forEach((slide, slideIndex) => {
+        const active = slideIndex === current;
+        slide.dataset.active = String(active);
+        if (active) slide.removeAttribute("aria-hidden");
+        else slide.setAttribute("aria-hidden", "true");
+      });
+      dots.forEach((dot, dotIndex) => {
+        if (dotIndex === current) dot.setAttribute("aria-current", "true");
+        else dot.removeAttribute("aria-current");
+      });
+    };
+
+    const sync = () => {
+      window.clearTimeout(timer);
+      const paused = isAutoplayPaused({
+        hovered,
+        focused,
+        reducedMotion: reducedMotionQuery.matches,
+      });
+      viewport.setAttribute("aria-live", paused ? "polite" : "off");
+      if (paused) return;
+      timer = window.setTimeout(() => {
+        show(current + 1);
+        sync();
+      }, AUTOPLAY_INTERVAL_MS);
+    };
+
+    dots.forEach((dot, dotIndex) => {
+      dot.addEventListener("click", () => {
+        show(dotIndex);
+        sync();
+      });
+    });
+    root.addEventListener("pointerenter", (event) => {
+      if (event.pointerType !== "mouse") return;
+      hovered = true;
+      sync();
+    });
+    root.addEventListener("pointerleave", (event) => {
+      if (event.pointerType !== "mouse") return;
+      hovered = false;
+      sync();
+    });
+    root.addEventListener("focusin", (event) => {
+      if (!(event.target instanceof Element) || !event.target.matches(":focus-visible")) return;
+      focused = true;
+      sync();
+    });
+    root.addEventListener("focusout", (event) => {
+      if (event.relatedTarget instanceof Node && root.contains(event.relatedTarget)) return;
+      focused = false;
+      sync();
+    });
+    reducedMotionQuery.addEventListener("change", sync);
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) window.clearTimeout(timer);
+      else sync();
+    });
+
+    sync();
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-carousel]").forEach(initCarousel);
+</script>
