@@ -6,8 +6,14 @@ export interface AutoplayPauseReasons {
   hovered: boolean;
   focused: boolean;
   reducedMotion: boolean;
+  stopped: boolean;
 }
 
-export function isAutoplayPaused({ hovered, focused, reducedMotion }: AutoplayPauseReasons) {
-  return hovered || focused || reducedMotion;
+export function isAutoplayPaused({
+  hovered,
+  focused,
+  reducedMotion,
+  stopped,
+}: AutoplayPauseReasons) {
+  return hovered || focused || reducedMotion || stopped;
 }
