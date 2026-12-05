@@ -3,21 +3,27 @@ import test from "node:test";
 import { isHeaderSolid } from "./header-state.ts";
 
 const heroBottom = 900;
-const headerHeight = 56;
 
-test("写真がヘッダーの下に少しでも残っている間は背景面を出さない", () => {
-  assert.equal(isHeaderSolid(0, heroBottom, headerHeight), false);
-  assert.equal(isHeaderSolid(660, heroBottom, headerHeight), false);
-  assert.equal(isHeaderSolid(843, heroBottom, headerHeight), false);
+test("写真が画面上端に 1px でも残っている間は背景付きの固定ヘッダーを出さない", () => {
+  assert.equal(isHeaderSolid(0, heroBottom), false);
+  assert.equal(isHeaderSolid(660, heroBottom), false);
+  assert.equal(isHeaderSolid(860, heroBottom), false);
+  assert.equal(isHeaderSolid(899, heroBottom), false);
 });
 
-test("ヒーローがヘッダーの下を通り過ぎたら背景面を出す", () => {
-  assert.equal(isHeaderSolid(844, heroBottom, headerHeight), true);
-  assert.equal(isHeaderSolid(2000, heroBottom, headerHeight), true);
+test("ヒーローの下端が画面上端を通り過ぎたら背景付きの固定ヘッダーを出す", () => {
+  assert.equal(isHeaderSolid(900, heroBottom), true);
+  assert.equal(isHeaderSolid(901, heroBottom), true);
+  assert.equal(isHeaderSolid(2000, heroBottom), true);
 });
 
 test("スクロール位置だけで決まるので、戻る往復でも先頭では必ず透明に戻る", () => {
   const positions = [900, 700, 649, 0];
-  const states = positions.map((y) => isHeaderSolid(y, heroBottom, headerHeight));
+  const states = positions.map((y) => isHeaderSolid(y, heroBottom));
   assert.deepEqual(states, [true, false, false, false]);
+});
+
+test("ヒーローの高さが変わっても、しきい値は渡された下端に追従する", () => {
+  assert.equal(isHeaderSolid(700, 700), true);
+  assert.equal(isHeaderSolid(700, 1100), false);
 });

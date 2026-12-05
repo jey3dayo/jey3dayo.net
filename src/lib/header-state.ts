@@ -1,3 +1,3 @@
-export function isHeaderSolid(scrollY: number, heroBottom: number, headerHeight: number): boolean {
-  return scrollY + headerHeight >= heroBottom;
+export function isHeaderSolid(scrollY: number, heroBottom: number): boolean {
+  return scrollY >= heroBottom;
 }

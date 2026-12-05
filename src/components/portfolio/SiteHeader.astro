@@ -12,7 +12,7 @@ const linkClass =
 
 <header
   id="site-header"
-  class="absolute inset-x-0 top-0 z-50 border-b border-transparent text-white [text-shadow:0_1px_2px_rgb(3_20_15/0.5),0_0_14px_rgb(3_20_15/0.5)] transition-[background-color,border-color,backdrop-filter] duration-200 ease-out-strong [:root[data-header-sticky]_&]:fixed short:text-[#06261d] short:[text-shadow:none] data-solid:border-border data-solid:bg-background/85 data-solid:text-foreground data-solid:[text-shadow:none] data-solid:backdrop-blur-[10px]"
+  class="absolute inset-x-0 top-0 z-50 border-b border-transparent text-white [text-shadow:0_0_1px_rgb(3_20_15/0.9),0_0_4px_rgb(3_20_15/0.6),0_0_14px_rgb(3_20_15/0.5)] short-landscape:text-[#06261d] short-landscape:[text-shadow:none] data-solid:fixed data-solid:border-border data-solid:bg-background/85 data-solid:text-foreground data-solid:[text-shadow:none] data-solid:backdrop-blur-[10px] data-solid:motion-safe:animate-header-in"
 >
   <nav aria-label="メインナビゲーション" class="mx-auto flex w-full max-w-[1080px] flex-wrap items-center gap-x-0.5 px-5 py-2.5 sm:gap-x-2">
     <a
@@ -30,12 +30,11 @@ const linkClass =
   const hero = document.querySelector("[data-hero]");
 
   if (header && hero) {
-    document.documentElement.dataset.headerSticky = "";
     let queued = false;
     const update = () => {
       queued = false;
       const heroBottom = hero.getBoundingClientRect().bottom + window.scrollY;
-      header.toggleAttribute("data-solid", isHeaderSolid(window.scrollY, heroBottom, header.offsetHeight));
+      header.toggleAttribute("data-solid", isHeaderSolid(window.scrollY, heroBottom));
     };
     const schedule = () => {
       if (queued) return;
