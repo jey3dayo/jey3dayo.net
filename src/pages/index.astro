@@ -1,8 +1,10 @@
 ---
+import manropeLatin from "@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url";
 import About from "../components/portfolio/About.astro";
 import ContactFooter from "../components/portfolio/ContactFooter.astro";
 import Experience from "../components/portfolio/Experience.astro";
 import Hero from "../components/portfolio/Hero.astro";
+import SiteHeader from "../components/portfolio/SiteHeader.astro";
 import Works from "../components/portfolio/Works.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { personJsonLd } from "../lib/person-json-ld";
@@ -17,11 +19,15 @@ const siteUrl = new URL("/", Astro.site);
   lang="ja"
 >
   <script type="application/ld+json" slot="head" set:html={personJsonLd(siteUrl)} />
-  <Hero />
-  <main class="mx-auto flex w-full max-w-5xl flex-col gap-16 px-4 py-14 sm:px-6">
-    <Works />
-    <About />
-    <Experience />
+  <link slot="head" rel="preload" as="font" type="font/woff2" href={manropeLatin} crossorigin="anonymous" />
+  <SiteHeader />
+  <main id="top">
+    <Hero />
+    <div class="mx-auto flex w-full max-w-[1080px] flex-col gap-16 px-5 pt-[calc(var(--anchor-offset)+4px)] pb-14">
+      <Works />
+      <About />
+      <Experience />
+    </div>
   </main>
   <ContactFooter />
 </BaseLayout>

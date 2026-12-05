@@ -6,42 +6,76 @@ import { buttonVariants } from "../../lib/button-variants";
 import { cn } from "../../lib/utils";
 import SnsIcon from "./SnsIcon.astro";
 
-const ctaClass = cn(buttonVariants({ variant: "hero", size: "touch" }));
-const snsClass = cn(buttonVariants({ variant: "heroOutline", size: "icon" }), "rounded-full");
-const iconShadow =
-  "[filter:drop-shadow(0_0_2px_rgb(0_0_0/0.9))_drop-shadow(0_0_8px_rgb(0_0_0/0.6))]";
+const ctaClass = cn(
+  buttonVariants({ variant: "hero", size: "touch" }),
+  "rounded-[10px] text-[.9rem]"
+);
+const snsClass = cn(buttonVariants({ variant: "heroGhost", size: "icon" }), "rounded-full");
 const textShadow =
-  "[text-shadow:0_0_2px_rgb(0_0_0/0.9),0_1px_3px_rgb(0_0_0/0.8),0_0_12px_rgb(0_0_0/0.6)]";
+  "[text-shadow:0_2px_24px_rgb(3_20_15/0.45)] max-sm:[text-shadow:0_1px_2px_rgb(3_20_15/0.7),0_2px_24px_rgb(3_20_15/0.45)]";
 ---
 
-<header class="relative isolate overflow-hidden bg-hero text-hero-foreground">
+<section
+  data-hero
+  aria-labelledby="hero-heading"
+  class="relative isolate flex min-h-svh items-end overflow-hidden bg-hero text-white [--hero-text-height:315px] short:[--hero-text-height:250px]"
+>
   <Image
     src={heroPhoto}
-    alt=""
-    widths={[640, 1177]}
-    sizes="100vw"
+    alt="沖縄の岩場の海岸線と、遠景に山並みを望む青い海"
+    widths={[640, 960, 1177]}
+    sizes="max(100vw, 133svh)"
     format="webp"
-    quality={85}
+    quality={90}
     loading="eager"
     fetchpriority="high"
-    class="absolute bottom-0 left-0 -z-20 h-[max(100%,62rem)] w-full object-cover object-bottom"
+    class="hero-photo absolute inset-0 -z-10 size-full object-cover"
   />
-  <div class="mx-auto w-full max-w-5xl px-4 pt-24 pb-20 sm:px-6 sm:pt-28 sm:pb-24">
-    <p class={cn("hero-enter text-sm font-medium", textShadow)}>Naha, Okinawa — Japan</p>
-    <h1 class={cn("hero-enter [--hero-y:12px] mt-3 text-4xl font-bold tracking-tight sm:mt-5 sm:text-6xl", textShadow)}>Junya Nakazato</h1>
-    <p class={cn("hero-enter [--hero-delay:60ms] [--hero-y:8px] mt-2 text-xl font-medium sm:text-2xl", textShadow)}>Web Engineer / Tech Lead</p>
-    <p class={cn("hero-enter [--hero-delay:100ms] [--hero-y:6px] mt-3 max-w-xl sm:mt-5 text-base leading-relaxed", textShadow)}>沖縄・那覇在住。業務システムの設計・実装と、趣味で個人開発もしています。</p>
-    <div class="hero-enter [--hero-delay:130ms] [--hero-y:6px] mt-6 flex sm:mt-8 flex-wrap items-center gap-x-6 gap-y-4">
-      <a class={ctaClass} href="#works">Worksを見る</a>
-      <ul class="flex flex-wrap gap-2">
+  <div class="mx-auto w-full max-w-[1080px] px-5 pt-[120px] pb-[88px] sm:pb-[92px] short:pt-[72px] short:pb-14 max-[23rem]:short:pt-24">
+    <p class="hero-enter inline-flex items-center gap-[7px] rounded-full border border-white/35 bg-[rgb(6_38_29/0.45)] px-3 py-[7px] text-[.85rem] font-semibold tracking-[.04em] backdrop-blur-[4px]">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+        <circle cx="12" cy="10" r="3"></circle>
+      </svg>
+      Naha, Okinawa — Japan
+    </p>
+    <h1
+      id="hero-heading"
+      class={cn("hero-enter [--hero-y:12px] mt-5 mb-2.5 font-en text-[clamp(2.6rem,7.5vw,4.6rem)] max-[22rem]:text-[2rem] short:mt-3 phone-compact:mt-3 phone-compact:mb-1.5 short:text-[2.6rem] leading-[1.04] font-extrabold tracking-[-0.02em]", textShadow)}
+    >
+      Junya Nakazato
+    </h1>
+    <p class="hero-enter [--hero-delay:60ms] [--hero-y:8px] font-en text-[clamp(1.05rem,2.6vw,1.4rem)] font-bold tracking-[.01em] text-hero-tint max-sm:[text-shadow:0_1px_2px_rgb(3_20_15/0.6),0_0_10px_rgb(3_20_15/0.4)] phone-compact:text-white phone-compact:[text-shadow:0_0_1px_rgb(3_20_15/0.9),0_0_4px_rgb(3_20_15/0.6),0_0_14px_rgb(3_20_15/0.5)] phone-tiny:text-[#06261d] phone-tiny:[text-shadow:none]">
+      Web Engineer / Tech Lead
+    </p>
+    <p class="hero-enter [--hero-delay:100ms] [--hero-y:6px] mt-3 phone-compact:mt-2 max-w-[37em] text-pretty short:max-w-none text-[.98rem] leading-[1.6] text-white/92 max-sm:[text-shadow:0_1px_6px_rgb(3_20_15/0.5)] phone-low:[text-shadow:0_0_1px_rgb(3_20_15/0.95),0_0_3px_rgb(3_20_15/0.8),0_0_8px_rgb(3_20_15/0.6)]">
+      沖縄・那覇在住。業務システムの設計・実装と、趣味で個人開発もしています。
+    </p>
+    <div class="hero-enter [--hero-delay:130ms] [--hero-y:6px] mt-6 phone-compact:mt-2 phone-tiny:mt-[10px] flex flex-wrap items-center gap-2.5 short:mt-4">
+      <a class={ctaClass} href="#works">
+        Works を見る
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M12 5v14"></path>
+          <path d="m19 12-7 7-7-7"></path>
+        </svg>
+      </a>
+      <ul aria-label="SNS" class="ml-1.5 flex items-center gap-2.5">
         {snsLinks.map(({ id, label, href }) => (
           <li>
             <a class={snsClass} href={href} aria-label={label} target="_blank" rel="noopener noreferrer">
-              <SnsIcon id={id} class={iconShadow + " size-5"} />
+              <SnsIcon id={id} class="size-[18px]" />
             </a>
           </li>
         ))}
       </ul>
     </div>
   </div>
-</header>
+  <a
+    href="#works"
+    aria-label="SCROLL（Works へ移動）"
+    class="absolute bottom-5 left-1/2 flex -translate-x-1/2 flex-col items-center gap-[7px] rounded-lg px-2.5 py-1.5 font-en text-[.68rem] font-bold tracking-[.34em] text-white/85 [text-shadow:0_1px_8px_rgb(3_20_15/0.5)] outline-hidden focus-visible:ring-[3px] focus-visible:ring-white/70 short:hidden"
+  >
+    SCROLL
+    <span aria-hidden="true" class="relative h-[34px] w-px overflow-hidden bg-white/55 shadow-[0_0_6px_rgb(3_20_15/0.6)] after:absolute after:inset-0 after:-translate-y-full after:bg-white motion-safe:after:animate-scroll-cue"></span>
+  </a>
+</section>

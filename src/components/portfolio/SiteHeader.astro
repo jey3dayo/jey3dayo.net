@@ -1,0 +1,48 @@
+---
+const navItems = [
+  { label: "Works", href: "#works" },
+  { label: "About", href: "#about" },
+  { label: "Experience", href: "#experience" },
+  { label: "Contact", href: "#contact" },
+] as const;
+
+const linkClass =
+  "rounded-lg px-1 py-2 text-[.8rem] font-medium outline-hidden hover:underline hover:underline-offset-4 focus-visible:ring-[3px] focus-visible:ring-current sm:px-2.5 sm:text-[.86rem]";
+---
+
+<header
+  id="site-header"
+  class="absolute inset-x-0 top-0 z-50 border-b border-transparent text-white [text-shadow:0_0_1px_rgb(3_20_15/0.9),0_0_3px_rgb(3_20_15/0.75),0_0_8px_rgb(3_20_15/0.6),0_0_16px_rgb(3_20_15/0.45)] wide-short:text-[#06261d] wide-short:[text-shadow:none] data-solid:fixed data-solid:border-border data-solid:bg-background/85 data-solid:text-foreground data-solid:[text-shadow:none] data-solid:backdrop-blur-[10px] data-solid:motion-safe:animate-header-in"
+>
+  <nav aria-label="メインナビゲーション" class="mx-auto flex w-full max-w-[1080px] flex-wrap items-center gap-x-0.5 px-5 py-2.5 sm:gap-x-2">
+    <a
+      href="#top"
+      class="mr-auto rounded-lg px-0.5 py-1.5 font-en text-[.98rem] font-extrabold tracking-[-0.01em] outline-hidden focus-visible:ring-[3px] focus-visible:ring-current sm:text-[1.05rem]"
+      >jey3dayo<span class="text-brand-dot">.</span>net</a
+    >
+    {navItems.map(({ label, href }) => <a class={linkClass} href={href}>{label}</a>)}
+  </nav>
+</header>
+<script>
+  import { isHeaderSolid } from "../../lib/header-state";
+
+  const header = document.getElementById("site-header");
+  const hero = document.querySelector("[data-hero]");
+
+  if (header && hero) {
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const heroBottom = hero.getBoundingClientRect().bottom + window.scrollY;
+      header.toggleAttribute("data-solid", isHeaderSolid(window.scrollY, heroBottom));
+    };
+    const schedule = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(update);
+    };
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    update();
+  }
+</script>
