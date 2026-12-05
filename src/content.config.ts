@@ -18,7 +18,7 @@ const works = defineCollection({
           })
         )
         .min(1),
-      image: image().nullable().default(null),
+      screenshots: z.array(z.object({ image: image(), alt: z.string().trim().min(1) })).default([]),
     }),
 });
 

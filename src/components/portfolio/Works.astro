@@ -1,16 +1,15 @@
 ---
 import appIcon from "../../assets/urr/app-icon.png";
-import screenshotDark from "../../assets/urr/screenshot-dark.webp";
-import screenshotLight from "../../assets/urr/screenshot-light.webp";
 import { buttonVariants } from "../../lib/button-variants";
 import { loadWorks } from "../../lib/works";
+import ScreenshotCarousel from "./ScreenshotCarousel.astro";
 
 const linkLabels = { site: "サイト", github: "GitHub" } as const;
-const SHOWCASE_WORK_ID = "ultra-rss-reader";
-const featuredAlt = "Ultra RSS Reader の画面。3ペイン構成のデスクトップRSSリーダー";
+const ICON_WORK_ID = "ultra-rss-reader";
 
 const linkClass = buttonVariants({ variant: "outline", size: "touch" });
 const works = await loadWorks();
+const withScreenshots = works.filter((work) => work.data.screenshots.length > 0);
 ---
 
 <section id="works" aria-labelledby="works-heading" class="scroll-mt-8">
@@ -18,14 +17,21 @@ const works = await loadWorks();
     <h2 id="works-heading" class="text-2xl font-bold tracking-tight">Works</h2>
     <p class="text-sm text-muted-foreground">個人開発</p>
   </div>
-  <ul class="mt-6 grid gap-4 md:grid-cols-3">
-    {works.map((work) => (
-      <li class={work.data.featured ? "md:col-span-3" : undefined}>
-        <article class="flex h-full flex-col gap-4 rounded-xl border bg-card p-5 text-card-foreground">
-          <div class={work.id === SHOWCASE_WORK_ID ? "grid gap-6 md:grid-cols-2 md:items-center" : "contents"}>
+  <ul class="mt-6 grid gap-4 md:grid-cols-2">
+    {works.map((work) => {
+      const showcaseIndex = withScreenshots.indexOf(work);
+      const hasScreenshots = showcaseIndex >= 0;
+      return (
+        <li class={hasScreenshots ? "md:col-span-2" : undefined}>
+          <article
+            class:list={[
+              "grid h-full gap-6 rounded-xl border bg-card p-5 text-card-foreground",
+              hasScreenshots && "md:grid-cols-2 md:items-center",
+            ]}
+          >
             <div class="flex flex-col gap-3">
               <h3 class="flex items-center gap-2 text-lg font-bold">
-                {work.id === SHOWCASE_WORK_ID && (
+                {work.id === ICON_WORK_ID && (
                   <img src={appIcon.src} width={26} height={26} alt="" class="size-[26px] rounded-md" />
                 )}
                 {work.data.title}
@@ -46,22 +52,18 @@ const works = await loadWorks();
                 ))}
               </ul>
             </div>
-            {work.id === SHOWCASE_WORK_ID && (
-              <picture>
-                <source media="(prefers-color-scheme: dark)" srcset={screenshotDark.src} />
-                <img
-                  src={screenshotLight.src}
-                  width={screenshotLight.width}
-                  height={screenshotLight.height}
-                  alt={featuredAlt}
-                  decoding="async"
-                  class="h-auto w-full rounded-lg border"
+            {hasScreenshots && (
+              <div class:list={[showcaseIndex % 2 === 1 && "md:order-first"]}>
+                <ScreenshotCarousel
+                  shots={work.data.screenshots}
+                  label={`${work.data.title} のスクリーンショット`}
+                  eager={work.data.featured}
                 />
-              </picture>
+              </div>
             )}
-          </div>
-        </article>
-      </li>
-    ))}
+          </article>
+        </li>
+      );
+    })}
   </ul>
 </section>
