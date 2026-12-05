@@ -1,0 +1,36 @@
+---
+const navItems = [
+  { label: "Works", href: "#works" },
+  { label: "About", href: "#about" },
+  { label: "Experience", href: "#experience" },
+  { label: "Contact", href: "#contact" },
+] as const;
+
+const linkClass =
+  "rounded-lg px-1.5 py-2 text-[.8rem] font-medium outline-hidden hover:underline hover:underline-offset-4 focus-visible:ring-[3px] focus-visible:ring-current sm:px-2.5 sm:text-[.86rem]";
+---
+
+<header
+  id="site-header"
+  class="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/85 text-foreground backdrop-blur-[10px] transition-[background-color,border-color,backdrop-filter] duration-200 ease-out-strong data-top:border-transparent data-top:bg-transparent data-top:text-white data-top:[text-shadow:0_1px_8px_rgb(3_20_15/0.35)] data-top:backdrop-blur-none"
+>
+  <nav aria-label="メインナビゲーション" class="mx-auto flex w-full max-w-[1080px] items-center gap-1 px-5 py-2.5 sm:gap-2">
+    <a
+      href="#top"
+      class="mr-auto rounded-lg px-0.5 py-1.5 font-en text-[.98rem] font-extrabold tracking-[-0.01em] outline-hidden focus-visible:ring-[3px] focus-visible:ring-current sm:text-[1.05rem]"
+      >jey3dayo<span class="text-brand-dot">.</span>net</a
+    >
+    {navItems.map(({ label, href }) => <a class={linkClass} href={href}>{label}</a>)}
+  </nav>
+</header>
+<div id="site-header-sentinel" aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-[72svh] h-px"></div>
+<script is:inline>
+  (() => {
+    const header = document.getElementById("site-header");
+    const sentinel = document.getElementById("site-header-sentinel");
+    if (!header || !sentinel || !("IntersectionObserver" in window)) return;
+    const update = (atTop) => header.toggleAttribute("data-top", atTop);
+    update(window.scrollY < window.innerHeight * 0.72);
+    new IntersectionObserver(([entry]) => update(entry.boundingClientRect.top >= 0)).observe(sentinel);
+  })();
+</script>
