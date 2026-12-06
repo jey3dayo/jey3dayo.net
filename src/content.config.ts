@@ -13,7 +13,7 @@ const works = defineCollection({
       links: z
         .array(
           z.object({
-            kind: z.enum(["site", "github"]),
+            kind: z.enum(["site", "store", "github"]),
             href: z.url({ protocol: /^https?$/ }),
           })
         )
