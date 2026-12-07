@@ -27,8 +27,7 @@
 
 - [ ] 動作確認完了
 - [ ] 品質チェック通過 (`mise run ci`)
-- [ ] Cloudflare dry-run 確認 (`pnpm run cf:deploy:dry-run`)
-- [ ] 環境変数の変更時: `.env` を暗号化 (`pnpm run env:encrypt`)
+- [ ] 環境変数の変更時: `.env` を暗号化 (`pnpm env:encrypt`)
 
 ---
 
