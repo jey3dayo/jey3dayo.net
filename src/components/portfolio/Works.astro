@@ -46,7 +46,9 @@ const withScreenshots = works.filter((work) => work.data.screenshots.length > 0)
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      {linkLabels[link.kind]}<span class="sr-only">（{work.data.title}）</span>
+                      <span>
+                        {linkLabels[link.kind]}<span class="sr-only">（{work.data.title}）</span>
+                      </span>
                     </a>
                   </li>
                 ))}
