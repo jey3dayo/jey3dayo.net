@@ -65,13 +65,13 @@ pnpm env:encrypt
 - `pnpm format` - Biome で自動整形
 - `pnpm env:encrypt` - `.env` を暗号化
 - `pnpm env:decrypt` - `.env` を編集用に復号
-- `pnpm run env:run <cmd>` - `dotenvx` 経由で任意のコマンドを実行
+- `pnpm env:run <cmd>` - `dotenvx` 経由で任意のコマンドを実行
 
 ### 品質チェック・運用タスク（mise）
 
 日常的なチェックは `mise.toml` にまとめています。
 
-- `mise run format` - Biome と markdownlint で自動整形
+- `mise run format` - Biome と markdownlint-cli2 で自動整形
 - `mise run lint` - 型チェック / Biome / Markdown / YAML をまとめて検証
 - `mise run test` - 単体テストを実行
 - `mise run check:quick` - 型チェックと Biome のみ高速実行
@@ -90,8 +90,6 @@ pnpm env:encrypt
 現在の定義変数:
 
 - `PUBLIC_SITE_ORIGIN` - サイトオリジン（現在 `.env` では暗号化。未設定・復号不可時は `https://jey3dayo.net` にフォールバック）
-- `PUBLIC_SUPPORT_EMAIL` - 未使用（`.env` からの整理予定）
-- `PUBLIC_DEFAULT_APP` - 未使用（`.env` からの整理予定）
 - `CLOUDFLARE_ACCOUNT_ID` - Cloudflare アカウント ID（暗号化）
 - `CLOUDFLARE_API_TOKEN` - Cloudflare API トークン（暗号化）
 
@@ -124,4 +122,4 @@ pnpm env:encrypt
 - `CLOUDFLARE_ACCOUNT_ID`
 
 > [!NOTE]
-> Fork や Dependabot からの PR など `DOTENV_PRIVATE_KEY` が渡らない環境でも、`PUBLIC_SITE_ORIGIN` はデフォルト値にフォールバックするため静的ビルドは通ります。
+> `PUBLIC_SITE_ORIGIN` のフォールバックの詳細は [docs/env-keys.md](docs/env-keys.md) を参照。
