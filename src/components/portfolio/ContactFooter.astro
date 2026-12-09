@@ -1,33 +1,66 @@
 ---
+import appIcon from "../../assets/urr/app-icon.png";
 import { snsLinks } from "../../data/sns";
 import { buttonVariants } from "../../lib/button-variants";
 import SnsIcon from "./SnsIcon.astro";
 
-const urrLinks = [
-  { label: "Ultra RSS Reader", href: "https://ultra-rss.jey3dayo.net" },
-  { label: "Ultra RSS Reader サポート", href: "https://ultra-rss.jey3dayo.net/ja/support/" },
+const PRODUCT_NAME = "Ultra RSS Reader";
+const PRODUCT_REPO = "https://github.com/jey3dayo/ultra-rss-reader";
+
+const productLinks = [
+  { label: "サイト", href: "https://ultra-rss.jey3dayo.net", icon: false },
+  { label: "サポート", href: "https://ultra-rss.jey3dayo.net/ja/support/", icon: false },
+  { label: "不具合を報告", href: `${PRODUCT_REPO}/issues/new/choose`, icon: true },
 ];
-const linkClass = buttonVariants({ variant: "outline", size: "touch" });
+const linkClass = `${buttonVariants({ variant: "outline", size: "touch" })} w-full md:w-auto`;
+const groupClass =
+  "rounded-xl border bg-card p-5 text-card-foreground md:flex md:items-center md:gap-8";
+const introClass = "md:w-60 md:shrink-0";
+const listClass =
+  "mt-4 grid grid-cols-1 gap-2 min-[22.5rem]:grid-cols-2 [&>li:last-child:nth-child(odd)]:min-[22.5rem]:col-span-2 md:mt-0 md:flex md:flex-wrap";
 ---
 
 <footer id="contact" class="border-t">
   <div class="mx-auto w-full max-w-[1080px] px-5 py-12">
     <h2 class="text-2xl font-bold tracking-tight">Contact</h2>
-    <p class="mt-4 text-base leading-relaxed">連絡は各SNSから。Ultra RSS Reader の不具合は GitHub Issue、サポートは専用ページへ。</p>
-    <ul class="mt-6 flex flex-wrap gap-3">
-      {snsLinks.map(({ id, label, href }) => (
-        <li>
-          <a class={linkClass} href={href} target="_blank" rel="noopener noreferrer">
-            <SnsIcon id={id} class="size-4" />
-            {label}
-          </a>
-        </li>
-      ))}
-      {urrLinks.map(({ label, href }) => (
-        <li>
-          <a class={linkClass} href={href} target="_blank" rel="noopener noreferrer">{label}</a>
-        </li>
-      ))}
-    </ul>
+    <div class="mt-6 flex flex-col gap-4">
+      <section class={groupClass} aria-labelledby="contact-personal-heading">
+        <div class={introClass}>
+          <h3 id="contact-personal-heading" class="text-lg font-bold">連絡・SNS</h3>
+          <p class="mt-1 text-muted-foreground">個人への連絡は各SNSから。</p>
+        </div>
+        <ul class={listClass}>
+          {snsLinks.map(({ id, label, href }) => (
+            <li>
+              <a class={linkClass} href={href} target="_blank" rel="noopener noreferrer">
+                <SnsIcon id={id} class="size-4" />
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+      <section class={groupClass} aria-labelledby="contact-product-heading">
+        <div class={introClass}>
+          <h3 id="contact-product-heading" class="flex items-center gap-2 text-lg font-bold">
+            <img src={appIcon.src} width={26} height={26} alt="" class="size-[26px] rounded-md" />
+            {PRODUCT_NAME}
+          </h3>
+          <p class="mt-1 text-muted-foreground">製品のサポートと不具合報告。</p>
+        </div>
+        <ul class={listClass}>
+          {productLinks.map(({ label, href, icon }) => (
+            <li>
+              <a class={linkClass} href={href} target="_blank" rel="noopener noreferrer">
+                {icon && <SnsIcon id="github" class="size-4" />}
+                <span>
+                  {label}<span class="sr-only">（{PRODUCT_NAME}）</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
   </div>
 </footer>
