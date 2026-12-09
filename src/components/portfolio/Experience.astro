@@ -4,7 +4,7 @@ import { formatPeriod, loadExperience } from "../../lib/experience";
 const experience = await loadExperience();
 ---
 
-<section aria-labelledby="experience-heading">
+<section id="experience" aria-labelledby="experience-heading">
   <h2 id="experience-heading" class="text-2xl font-bold tracking-tight">Experience</h2>
   <ol class="mt-6 ml-1.5 border-l">
     {experience.map(({ id, data }) => {
