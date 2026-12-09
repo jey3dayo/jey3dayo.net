@@ -21,48 +21,68 @@ const withScreenshots = works.filter((work) => work.data.screenshots.length > 0)
     {works.map((work) => {
       const showcaseIndex = withScreenshots.indexOf(work);
       const hasScreenshots = showcaseIndex >= 0;
+      const featured = work.data.featured;
+      const imageFirst = showcaseIndex % 2 === 1;
+      const textSpan = featured ? "md:col-span-2" : "md:col-span-3";
+      const imageSpan = featured ? "md:col-span-3" : "md:col-span-2";
       return (
         <li class={hasScreenshots ? "md:col-span-2" : undefined}>
           <article
             class:list={[
-              "grid h-full gap-6 rounded-xl border bg-card p-5 text-card-foreground",
-              hasScreenshots && "md:grid-cols-2 md:items-center",
+              "grid h-full gap-x-6 gap-y-4 rounded-xl border bg-card p-5 text-card-foreground",
+              hasScreenshots ? "md:grid-cols-5" : "grid-rows-[1fr_auto]",
             ]}
           >
-            <div class="flex flex-col gap-3">
-              <h3 class="flex items-center gap-2 text-lg font-bold">
+            <div
+              class:list={[
+                "flex flex-col gap-3",
+                hasScreenshots && ["md:row-start-1 md:self-end", textSpan],
+              ]}
+            >
+              <h3 class:list={["flex items-center gap-2 font-bold", featured ? "text-xl md:text-2xl" : "text-lg"]}>
                 {work.id === ICON_WORK_ID && (
                   <img src={appIcon.src} width={26} height={26} alt="" class="size-[26px] rounded-md" />
                 )}
                 {work.data.title}
               </h3>
               <p class="text-muted-foreground">{work.data.description}</p>
-              <ul class="mt-auto flex flex-wrap gap-2 pt-1">
-                {work.data.links.map((link) => (
-                  <li>
-                    <a
-                      class={linkClass}
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <span>
-                        {linkLabels[link.kind]}<span class="sr-only">（{work.data.title}）</span>
-                      </span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
             </div>
             {hasScreenshots && (
-              <div class:list={[showcaseIndex % 2 === 1 && "md:order-first"]}>
+              <div
+                class:list={[
+                  "md:row-span-2 md:row-start-1 md:self-center",
+                  imageSpan,
+                  imageFirst && "md:col-start-1",
+                ]}
+              >
                 <ScreenshotCarousel
                   shots={work.data.screenshots}
                   label={`${work.data.title} のスクリーンショット`}
-                  eager={work.data.featured}
+                  eager={featured}
                 />
               </div>
             )}
+            <ul
+              class:list={[
+                "flex flex-wrap gap-2",
+                hasScreenshots && ["md:row-start-2 md:self-start", textSpan],
+              ]}
+            >
+              {work.data.links.map((link) => (
+                <li>
+                  <a
+                    class={linkClass}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <span>
+                      {linkLabels[link.kind]}<span class="sr-only">（{work.data.title}）</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </article>
         </li>
       );
