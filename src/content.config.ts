@@ -31,6 +31,7 @@ const experience = defineCollection({
       role: z.string(),
       company: z.string(),
       description: z.string(),
+      systems: z.string().optional(),
     })
     .refine(({ start, end }) => end === null || end >= start, {
       message: "end は start 以降か null（現職）にする",
