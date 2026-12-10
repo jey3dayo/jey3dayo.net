@@ -2,17 +2,27 @@ type WhoamiValue = string | readonly string[];
 
 interface WhoamiLine {
   key: string;
-  value: string;
+  tokens: string[];
 }
 
-const formatValue = (value: WhoamiValue): string =>
-  typeof value === "string"
-    ? JSON.stringify(value)
-    : `[${value.map((item) => JSON.stringify(item)).join(", ")}]`;
+const toTokens = (value: WhoamiValue, trailing: string): string[] => {
+  if (typeof value === "string") {
+    return [`${JSON.stringify(value)}${trailing}`];
+  }
+  if (value.length === 0) {
+    return [`[]${trailing}`];
+  }
+  const last = value.length - 1;
+  return value.map((item, index) => {
+    const open = index === 0 ? "[" : "";
+    const close = index === last ? `]${trailing}` : ",";
+    return `${open}${JSON.stringify(item)}${close}`;
+  });
+};
 
 export function toWhoamiLines(entries: readonly (readonly [string, WhoamiValue])[]): WhoamiLine[] {
   return entries.map(([key, value], index) => ({
     key: JSON.stringify(key),
-    value: `${formatValue(value)}${index < entries.length - 1 ? "," : ""}`,
+    tokens: toTokens(value, index < entries.length - 1 ? "," : ""),
   }));
 }
