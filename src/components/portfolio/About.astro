@@ -10,11 +10,11 @@ const lines = toWhoamiLines(whoamiEntries);
   <p class="mt-4 text-base leading-relaxed">仕事では業務システムの設計・実装・レビューと、採用・メンタリングを担当。</p>
   <figure class="mt-6 overflow-hidden rounded-xl border bg-card text-card-foreground">
     <figcaption class="border-b bg-muted px-4 py-2 font-mono text-sm text-muted-foreground">whoami.json</figcaption>
-    <div class="px-4 py-4 font-mono text-base leading-relaxed break-words">
+    <div class="px-4 py-4 font-mono max-sm:py-3 text-base leading-relaxed break-words max-sm:text-[.8125rem] max-sm:leading-[1.6]">
       <div class="text-muted-foreground">{"{"}</div>
-      {lines.map(({ key, value }) => (
+      {lines.map(({ key, tokens: [first, ...rest] }) => (
         <div class="pl-[4ch] -indent-[2ch]">
-          <span class="text-primary">{key}</span><span class="text-muted-foreground">: </span><span>{value}</span>
+          <span class="whitespace-nowrap"><span class="text-primary">{key}</span><span class="text-muted-foreground">: </span><span>{first}</span></span>{rest.map((token) => <Fragment>{" "}<span class="whitespace-nowrap">{token}</span></Fragment>)}
         </div>
       ))}
       <div class="text-muted-foreground">{"}"}</div>
