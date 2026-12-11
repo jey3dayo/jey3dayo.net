@@ -30,7 +30,7 @@ gh-actions-lock = "github:github/gh-actions-lock"
 # ========================================
 
 [tasks.format]
-description = "Biome と Markdownlint で整形"
+description = "Biome と markdownlint-cli2 で整形"
 run = [
   "pnpm run format",
   "pnpm markdownlint-cli2 '${MD_GLOB}' ${MD_EXCLUDE_NODE_MODULES} ${MD_EXCLUDE_DIST} ${MD_EXCLUDE_ASTRO} ${MD_EXCLUDE_WORKTREES} --fix"
@@ -45,7 +45,7 @@ description = "Biome による lint"
 run = "pnpm run lint"
 
 [tasks."lint:md"]
-description = "Markdownlint による Markdown チェック"
+description = "markdownlint-cli2 による Markdown チェック"
 run = "pnpm markdownlint-cli2 '${MD_GLOB}' ${MD_EXCLUDE_NODE_MODULES} ${MD_EXCLUDE_DIST} ${MD_EXCLUDE_ASTRO} ${MD_EXCLUDE_WORKTREES}"
 
 [tasks."lint:yaml"]

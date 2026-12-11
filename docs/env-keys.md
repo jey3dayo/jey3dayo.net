@@ -8,7 +8,7 @@
 
 このリポジトリに対応する正規の 1Password ドキュメントは次のとおりです（前身リポジトリ名のまま維持しています）。
 
-- Vault: `Dotfiles Automation`
+- ボールト: `Dotfiles Automation`
 - タイトル: `.env.keys | apps-site`
 
 `dotfiles` リポジトリ用の `.env.keys | dotfiles` とは別管理です。作業時に誤って上書き・リネームしないでください。
