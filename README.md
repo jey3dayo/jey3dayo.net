@@ -82,6 +82,8 @@ pnpm env:encrypt
 - `mise run actions-lock:verify` - `actions.lock` の整合性を検証
 - `mise run deploy` - ビルドして Cloudflare Workers へデプロイ
 
+開発時の共通ルールは [AGENTS.md](AGENTS.md)、ヒーローの可読性確認は [コントラスト計測手順](docs/contrast-measurement.md) を参照してください。
+
 ## 環境変数
 
 - コミット対象: `.env`（`dotenvx` で管理）
