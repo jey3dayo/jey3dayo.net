@@ -52,12 +52,21 @@ async function serveBuild(route, root, origin) {
 async function readHero(selectors) {
   const hero = document.querySelector("[data-hero]");
   if (!hero) throw new Error("Missing [data-hero]");
-  await hero.querySelector("img").decode();
+  await hero.querySelector("img")?.decode();
   await document.fonts.ready;
   if ([...document.fonts].some((face) => face.status === "error")) {
     throw new Error("A web font failed to load");
   }
   window.scrollTo({ left: 0, top: 0, behavior: "instant" });
+  hero.getBoundingClientRect();
+  const entranceAnimations = hero
+    .getAnimations({ subtree: true })
+    .filter(
+      (animation) =>
+        animation.playState === "running" &&
+        Number.isFinite(animation.effect?.getComputedTiming().endTime),
+    );
+  await Promise.allSettled(entranceAnimations.map((animation) => animation.finished));
   await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
 
   const labels = new Map(
@@ -137,11 +146,10 @@ function contrastAt(image, i, { color, alpha }) {
   return (Math.max(foreground, background) + 0.05) / (Math.min(foreground, background) + 0.05);
 }
 
-function glyphs(block, width, height, dpr, normal, hidden) {
+function glyphs(block, width, height, dpr, whiteMask, blackMask, hidden) {
   const glyphPixels = new Set();
   let min = Infinity;
   let solidPixels = 0;
-  let closestColor = Infinity;
   for (const [left, top, right, bottom] of block.boxes) {
     for (
       let y = Math.max(0, Math.floor(top) * dpr);
@@ -156,27 +164,21 @@ function glyphs(block, width, height, dpr, normal, hidden) {
         const pixel = y * width + x;
         if (glyphPixels.has(pixel)) continue;
         const i = pixel * 3;
-        const delta = block.color.map((_, channel) =>
-          Math.abs(normal[i + channel] - hidden[i + channel]),
+        const coverage = Math.min(
+          whiteMask[i] - blackMask[i],
+          whiteMask[i + 1] - blackMask[i + 1],
+          whiteMask[i + 2] - blackMask[i + 2],
         );
-        if (Math.max(...delta) <= 4) continue;
+        if (coverage <= 4) continue;
         glyphPixels.add(pixel);
-        const error = block.color.map((color, channel) => {
-          const ideal = color * block.alpha + hidden[i + channel] * (1 - block.alpha);
-          return Math.abs(normal[i + channel] - ideal);
-        });
-        if (Math.max(...delta) < 12) continue;
-        closestColor = Math.min(closestColor, Math.max(...error));
-        if (Math.max(...error) > 4) continue;
+        if (coverage < 251) continue;
         min = Math.min(min, contrastAt(hidden, i, block));
         solidPixels++;
       }
     }
   }
   if (!solidPixels)
-    throw new Error(
-      `No solid glyph pixels for ${block.element} (${glyphPixels.size} changed pixels; closest color delta ${closestColor})`,
-    );
+    throw new Error(`No solid glyph pixels for ${block.element} (${glyphPixels.size} mask pixels)`);
   return { block, glyphPixels, min, solidPixels };
 }
 
@@ -256,18 +258,27 @@ async function measure() {
       );
       return pixels(await page.screenshot({ scale: "device" }), pixelWidth, pixelHeight);
     };
-    const normal = await shot();
+    const textSelector = "[data-contrast-measure-text]";
+    const shotWithFill = async (color) => {
+      const style = await page.addStyleTag({
+        content: `${textSelector} { -webkit-text-fill-color: ${color} !important; }`,
+      });
+      try {
+        return await shot();
+      } finally {
+        await style.evaluate((element) => element.remove());
+      }
+    };
+    const whiteMask = await shotWithFill("white");
+    const blackMask = await shotWithFill("black");
+    const hidden = await shotWithFill("transparent");
     await page.addStyleTag({
-      content: "[data-contrast-measure-text] { -webkit-text-fill-color: transparent !important; }",
+      content: `${textSelector} { text-shadow: none !important; }`,
     });
-    const hidden = await shot();
-    await page.addStyleTag({
-      content: "[data-contrast-measure-text] { text-shadow: none !important; }",
-    });
-    const unshadowed = await shot();
+    const unshadowed = await shotWithFill("transparent");
 
     const samples = blocks.map((block) =>
-      glyphs(block, pixelWidth, pixelHeight, dpr, normal, hidden),
+      glyphs(block, pixelWidth, pixelHeight, dpr, whiteMask, blackMask, hidden),
     );
     const allGlyphs = new Set(samples.flatMap(({ glyphPixels }) => [...glyphPixels]));
     const rows = samples.map((sample) => ({
