@@ -30,6 +30,15 @@ const linkClass =
   const hero = document.querySelector("[data-hero]");
 
   if (header && hero) {
+    const updateHeight = () => {
+      document.documentElement.style.setProperty(
+        "--site-header-height",
+        `${header.getBoundingClientRect().height}px`
+      );
+    };
+    updateHeight();
+    new ResizeObserver(updateHeight).observe(header, { box: "border-box" });
+
     let queued = false;
     const update = () => {
       queued = false;

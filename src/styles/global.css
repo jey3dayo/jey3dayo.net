@@ -202,17 +202,15 @@
 }
 
 :root {
-  --anchor-offset: 4.5rem;
-}
-
-@media (max-width: 24.25rem) {
-  :root {
-    --anchor-offset: 6.5rem;
-  }
+  --anchor-offset: calc(var(--site-header-height, 5.625rem) + 0.875rem);
 }
 
 html {
   scroll-padding-top: var(--anchor-offset);
+}
+
+#contact:target {
+  min-block-size: calc(100dvh - var(--anchor-offset));
 }
 
 @media (forced-colors: active) {
