@@ -33,7 +33,7 @@ gh-actions-lock = "github:github/gh-actions-lock"
 description = "Biome と markdownlint-cli2 で整形"
 run = [
   "pnpm run format",
-  "pnpm markdownlint-cli2 '${MD_GLOB}' ${MD_EXCLUDE_NODE_MODULES} ${MD_EXCLUDE_DIST} ${MD_EXCLUDE_ASTRO} ${MD_EXCLUDE_WORKTREES} --fix"
+  "pnpm markdownlint-cli2 \"${MD_GLOB}\" \"${MD_EXCLUDE_NODE_MODULES}\" \"${MD_EXCLUDE_DIST}\" \"${MD_EXCLUDE_ASTRO}\" \"${MD_EXCLUDE_WORKTREES}\" --fix"
 ]
 
 [tasks."lint:types"]
@@ -46,10 +46,10 @@ run = "pnpm run lint"
 
 [tasks."lint:md"]
 description = "markdownlint-cli2 による Markdown チェック"
-run = "pnpm markdownlint-cli2 '${MD_GLOB}' ${MD_EXCLUDE_NODE_MODULES} ${MD_EXCLUDE_DIST} ${MD_EXCLUDE_ASTRO} ${MD_EXCLUDE_WORKTREES}"
+run = "pnpm markdownlint-cli2 \"${MD_GLOB}\" \"${MD_EXCLUDE_NODE_MODULES}\" \"${MD_EXCLUDE_DIST}\" \"${MD_EXCLUDE_ASTRO}\" \"${MD_EXCLUDE_WORKTREES}\""
 
 [tasks."lint:yaml"]
-description = "yamllint による YAML チェック"
+description = "yamllint による .github/ 配下の YAML チェック"
 run = "yamllint -c .yamllint .github/"
 
 [tasks."actions-lock:generate"]
@@ -86,7 +86,13 @@ run = "pnpm run cf:deploy:dry-run"
 
 [tasks.check]
 description = "ローカル確認（format + lint + test + build + Cloudflare dry-run）"
-depends = ["format", "lint", "test", "build:ci", "deploy:dry-run"]
+run = [
+  { task = "format" },
+  { task = "lint" },
+  { task = "test" },
+  { task = "build:ci" },
+  { task = "deploy:dry-run" },
+]
 
 [tasks.lint]
 description = "型・Biome・Markdown・YAML の lint"
