@@ -16,10 +16,3 @@ test("アンカーの着地位置はヘッダーの実測値に余白を足し�
   assert.ok(offset);
   assert.ok(Number(offset[1]) > 0);
 });
-
-test("Contact を開いたときはページ末尾まで着地に必要な高さを確保する", () => {
-  assert.match(
-    css,
-    /#contact:target\s*{\s*min-block-size:\s*calc\(100dvh - var\(--anchor-offset\)\);/
-  );
-});

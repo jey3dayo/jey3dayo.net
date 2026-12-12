@@ -209,10 +209,6 @@ html {
   scroll-padding-top: var(--anchor-offset);
 }
 
-#contact:target {
-  min-block-size: calc(100dvh - var(--anchor-offset));
-}
-
 @media (forced-colors: active) {
   a:not(:focus-visible),
   button:not(:focus-visible) {
