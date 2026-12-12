@@ -45,14 +45,14 @@ const hasMultiple = shots.length > 1;
       ))}
     </div>
     {hasMultiple && (
-      <div class="relative flex h-11 items-center justify-center">
-        <div data-carousel-controls hidden class="contents">
+      <div class="min-h-11">
+        <div data-carousel-controls hidden class="-mx-4 grid grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-start">
           <button
             type="button"
             data-carousel-toggle
             aria-pressed="false"
             aria-label="スクリーンショットの自動切り替えを停止"
-            class="carousel-toggle absolute -left-4 grid size-11 place-items-center rounded-full text-muted-foreground outline-hidden hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring"
+            class="carousel-toggle grid size-11 place-items-center rounded-full text-muted-foreground outline-hidden hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring"
           >
             <svg viewBox="0 0 12 12" aria-hidden="true" class="carousel-icon-pause size-3 fill-current">
               <rect x="2" y="1.5" width="3" height="9" rx="0.75"></rect>
@@ -62,17 +62,19 @@ const hasMultiple = shots.length > 1;
               <path d="M3 1.8v8.4a.6.6 0 0 0 .9.5l6.6-4.2a.6.6 0 0 0 0-1L3.9 1.3a.6.6 0 0 0-.9.5Z"></path>
             </svg>
           </button>
-          {shots.map((_, index) => (
-            <button
-              type="button"
-              data-carousel-dot
-              aria-label={`${index + 1} / ${shots.length} 枚目を表示`}
-              aria-current={index === 0 ? "true" : undefined}
-              class="carousel-dot grid size-11 place-items-center rounded-full outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
-            >
-              <span class="carousel-dot-mark size-2 rounded-full bg-foreground"></span>
-            </button>
-          ))}
+          <div class="col-start-2 flex flex-wrap justify-center">
+            {shots.map((_, index) => (
+              <button
+                type="button"
+                data-carousel-dot
+                aria-label={`${index + 1} / ${shots.length} 枚目を表示`}
+                aria-current={index === 0 ? "true" : undefined}
+                class="carousel-dot grid size-11 shrink-0 place-items-center rounded-full outline-hidden focus-visible:ring-[3px] focus-visible:ring-ring"
+              >
+                <span class="carousel-dot-mark size-2 rounded-full bg-foreground"></span>
+              </button>
+            ))}
+          </div>
         </div>
       </div>
     )}
