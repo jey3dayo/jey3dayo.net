@@ -17,7 +17,7 @@ const groupClass =
   "rounded-xl border bg-card p-5 text-card-foreground md:flex md:items-center md:gap-8";
 const introClass = "md:w-60 md:shrink-0";
 const listClass =
-  "mt-4 grid grid-cols-1 gap-2 min-[22.5rem]:grid-cols-2 [&>li:last-child:nth-child(odd)]:min-[22.5rem]:col-span-2 md:mt-0 md:flex md:flex-wrap";
+  "mt-4 grid grid-cols-1 gap-2 min-[22.5rem]:grid-cols-2 md:mt-0 md:flex md:flex-wrap";
 ---
 
 <footer id="contact" class="border-t">
@@ -48,7 +48,7 @@ const listClass =
           </h3>
           <p class="mt-1 text-muted-foreground">製品のサポートと不具合報告。</p>
         </div>
-        <ul class={listClass}>
+        <ul class={`${listClass} [&>li:last-child:nth-child(odd)]:min-[22.5rem]:col-span-2`}>
           {productLinks.map(({ label, href, icon }) => (
             <li>
               <a class={linkClass} href={href} target="_blank" rel="noopener noreferrer">
