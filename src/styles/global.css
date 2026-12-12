@@ -205,7 +205,7 @@
   --anchor-offset: 4.5rem;
 }
 
-@media (max-width: 23.25rem) {
+@media (max-width: 24.25rem) {
   :root {
     --anchor-offset: 6.5rem;
   }
