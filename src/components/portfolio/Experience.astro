@@ -9,6 +9,7 @@ const experience = await loadExperience();
   <ol class="mt-6 ml-1.5 border-l">
     {experience.map(({ id, data }) => {
       const current = data.end === null;
+      const descriptionParts = data.description.split(/(採用・メンタリング)/u);
       return (
         <li class="relative pb-8 pl-6 last:pb-0">
           {current ? (
@@ -19,7 +20,11 @@ const experience = await loadExperience();
           <p class:list={["font-mono text-sm", current ? "font-bold text-primary" : "text-muted-foreground"]}>{formatPeriod(data.start, data.end)}</p>
           <h3 class:list={["mt-1 font-bold", current ? "text-xl" : "text-base"]}>{data.role}</h3>
           <p class="font-medium">{data.company}</p>
-          <p class:list={["mt-2", current ? "text-base" : "text-muted-foreground"]}>{data.description}</p>
+          <p class:list={["mt-2", current ? "text-base" : "text-muted-foreground"]}>
+            {descriptionParts.map((part, index) =>
+              index % 2 === 0 ? part : <span class="inline-block max-w-full wrap-anywhere">{part}</span>,
+            )}
+          </p>
           {data.systems && <p class="mt-2 text-sm text-muted-foreground">{data.systems}</p>}
         </li>
       );

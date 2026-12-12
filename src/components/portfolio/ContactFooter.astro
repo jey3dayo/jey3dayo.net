@@ -2,6 +2,7 @@
 import appIcon from "../../assets/urr/app-icon.png";
 import { snsLinks } from "../../data/sns";
 import { buttonVariants } from "../../lib/button-variants";
+import { cn } from "../../lib/utils";
 import SnsIcon from "./SnsIcon.astro";
 
 const PRODUCT_NAME = "Ultra RSS Reader";
@@ -12,24 +13,26 @@ const productLinks = [
   { label: "サポート", href: "https://ultra-rss.jey3dayo.net/ja/support/", icon: false },
   { label: "不具合を報告", href: `${PRODUCT_REPO}/issues/new/choose`, icon: true },
 ];
-const linkClass = `${buttonVariants({ variant: "outline", size: "touch" })} w-full md:w-auto`;
+const linkClass = cn(
+  buttonVariants({ variant: "outline", size: "touch" }),
+  "w-full px-[min(1.25rem,20px)] md:w-auto"
+);
 const groupClass =
-  "rounded-xl border bg-card p-5 text-card-foreground md:flex md:items-center md:gap-8";
+  "rounded-xl border bg-card px-[min(1.25rem,20px)] py-5 text-card-foreground md:flex md:items-center md:gap-8";
 const introClass = "md:w-60 md:shrink-0";
-const listClass =
-  "mt-4 grid grid-cols-1 gap-2 min-[22.5rem]:grid-cols-2 [&>li:last-child:nth-child(odd)]:min-[22.5rem]:col-span-2 md:mt-0 md:flex md:flex-wrap";
+const listClass = "mt-4 grid grid-cols-1 gap-2 md:mt-0 md:flex md:flex-wrap";
 ---
 
 <footer id="contact" class="border-t">
-  <div class="mx-auto w-full max-w-[1080px] px-5 py-12">
+  <div class="mx-auto w-full max-w-[1080px] px-[min(1.25rem,20px)] py-12">
     <h2 class="text-2xl font-bold tracking-tight">Contact</h2>
     <div class="mt-6 flex flex-col gap-4">
-      <section class={groupClass} aria-labelledby="contact-personal-heading">
+      <section class={`${groupClass} @container`} aria-labelledby="contact-personal-heading">
         <div class={introClass}>
           <h3 id="contact-personal-heading" class="text-lg font-bold">連絡・SNS</h3>
           <p class="mt-1 text-muted-foreground">個人への連絡は各SNSから。</p>
         </div>
-        <ul class={listClass}>
+        <ul class={`${listClass} min-[22.5rem]:@min-[16.25rem]:grid-cols-2`}>
           {snsLinks.map(({ id, label, href }) => (
             <li>
               <a class={linkClass} href={href} target="_blank" rel="noopener noreferrer">
@@ -48,7 +51,7 @@ const listClass =
           </h3>
           <p class="mt-1 text-muted-foreground">製品のサポートと不具合報告。</p>
         </div>
-        <ul class={listClass}>
+        <ul class={`${listClass} min-[22.5rem]:grid-cols-2 [&>li:last-child:nth-child(odd)]:min-[22.5rem]:col-span-2`}>
           {productLinks.map(({ label, href, icon }) => (
             <li>
               <a class={linkClass} href={href} target="_blank" rel="noopener noreferrer">
