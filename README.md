@@ -29,7 +29,7 @@ Astro と Cloudflare Workers Static Assets で構築した個人ポートフォ�
 | About（`whoami.json`） | `src/data/whoami.json` |
 | SNS リンク | `src/data/sns.ts` |
 
-スキーマ定義は `src/content.config.ts` にあります。
+Works と Experience のスキーマは `src/content.config.ts` に、About（`whoami.json`）のスキーマは `src/data/whoami.ts` にあります。
 
 ## セットアップ
 
@@ -51,7 +51,7 @@ pnpm install
 - `pnpm format` - Biome でコードを整形します。
 - `mise run ci` - 型チェック、Biome によるチェック、テスト、ビルド、Cloudflare へのデプロイの事前検証（dry-run）を実行します。
 - `mise run check` - コードを整形してから `mise run ci` と同じ項目を確認します。
-- `pnpm deploy` - ビルドして Cloudflare Workers にデプロイします。
+- `pnpm run deploy` - ビルドして Cloudflare Workers にデプロイします。
 
 開発時の共通ルールは [AGENTS.md](AGENTS.md)、ヒーローの可読性確認は [コントラスト計測手順](docs/contrast-measurement.md) を参照してください。
 
