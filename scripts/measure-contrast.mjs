@@ -225,7 +225,10 @@ async function measure() {
   try {
     playwrightPath = require.resolve(values.playwright ? resolve(values.playwright) : "playwright");
   } catch (cause) {
-    throw new Error("Playwright が見つかりません。--playwright でリポジトリ外にインストールした playwright パッケージのパスを指定してください。", { cause });
+    throw new Error(
+      "Playwright が見つかりません。--playwright でリポジトリ外にインストールした playwright パッケージのパスを指定してください。",
+      { cause }
+    );
   }
   const { chromium } = require(playwrightPath);
   const browser = await chromium.launch({
