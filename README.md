@@ -42,36 +42,16 @@ pnpm install
 
 ## 主なコマンド
 
-### 開発・デプロイ（pnpm）
+コマンドの正本は [package.json](package.json) と [mise.toml](mise.toml) です。
 
-- `pnpm dev` - `dotenvx` 経由で Astro 開発サーバーを起動
-- `pnpm build` - 静的サイトをビルド
-- `pnpm preview` - ビルド後、Astro のローカルプレビューを起動
-- `pnpm cf:dev` - ビルド後、Wrangler でローカル確認
-- `pnpm cf:deploy` - Cloudflare Workers へデプロイ
-- `pnpm cf:deploy:dry-run` - 公開せずに Wrangler のバンドル・設定を検証
-- `pnpm deploy` - `build` と `cf:deploy` を連続実行
-- `pnpm test` - Node 標準テストランナーで単体テストを実行
-- `pnpm lint` - Biome で lint チェック
-- `pnpm format` - Biome で自動整形
-- `pnpm env:encrypt` - `.env` を暗号化
-- `pnpm env:decrypt` - `.env` を編集用に復号
-- `pnpm env:run <cmd>` - `dotenvx` 経由で任意のコマンドを実行
-
-### 品質チェック・運用タスク（mise）
-
-日常的なチェックは `mise.toml` にまとめています。
-
-- `mise run format` - Biome で自動整形
-- `mise run lint` - 型チェック / Biome をまとめて検証
-- `mise run test` - 単体テストを実行
-- `mise run check:quick` - 型チェックと Biome のみ高速実行
-- `mise run check` - 整形 + lint + テスト + ビルド + Cloudflare dry-run
-- `mise run ci` - CI と同等の検証（lint + テスト + ビルド + Cloudflare dry-run）
-- `mise run cf:whoami` - `dotenvx` 経由で Cloudflare の認証状態を確認
-- `mise run actions-lock:generate` - `.github/workflows/actions.lock` を再生成・検証
-- `mise run actions-lock:verify` - `actions.lock` の整合性を検証
-- `mise run deploy` - ビルドして Cloudflare Workers へデプロイ
+- `pnpm dev` - Astro の開発サーバーを起動します。
+- `pnpm build` - 静的サイトをビルドします。
+- `pnpm test` - 単体テストを実行します。
+- `pnpm lint` - Biome でコードをチェックします。
+- `pnpm format` - Biome でコードを整形します。
+- `mise run ci` - 型チェック、Biome によるチェック、テスト、ビルド、Cloudflare へのデプロイの事前検証（dry-run）を実行します。
+- `mise run check` - コードを整形してから `mise run ci` と同じ項目を確認します。
+- `pnpm deploy` - ビルドして Cloudflare Workers にデプロイします。
 
 開発時の共通ルールは [AGENTS.md](AGENTS.md)、ヒーローの可読性確認は [コントラスト計測手順](docs/contrast-measurement.md) を参照してください。
 
