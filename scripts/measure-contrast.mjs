@@ -64,13 +64,13 @@ async function readHero(selectors) {
     .filter(
       (animation) =>
         animation.playState === "running" &&
-        Number.isFinite(animation.effect?.getComputedTiming().endTime),
+        Number.isFinite(animation.effect?.getComputedTiming().endTime)
     );
   await Promise.allSettled(entranceAnimations.map((animation) => animation.finished));
   await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
 
   const labels = new Map(
-    Object.entries(selectors).map(([key, selector]) => [document.querySelector(selector), key]),
+    Object.entries(selectors).map(([key, selector]) => [document.querySelector(selector), key])
   );
   const canvas = new OffscreenCanvas(1, 1).getContext("2d");
   const textBlocks = new Map();
@@ -167,7 +167,7 @@ function glyphs(block, width, height, dpr, whiteMask, blackMask, hidden) {
         const coverage = Math.min(
           whiteMask[i] - blackMask[i],
           whiteMask[i + 1] - blackMask[i + 1],
-          whiteMask[i + 2] - blackMask[i + 2],
+          whiteMask[i + 2] - blackMask[i + 2]
         );
         if (coverage <= 4) continue;
         glyphPixels.add(pixel);
@@ -254,7 +254,7 @@ async function measure() {
     const pixelHeight = height * dpr;
     const shot = async () => {
       await page.evaluate(
-        () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
+        () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))
       );
       return pixels(await page.screenshot({ scale: "device" }), pixelWidth, pixelHeight);
     };
@@ -278,7 +278,7 @@ async function measure() {
     const unshadowed = await shotWithFill("transparent");
 
     const samples = blocks.map((block) =>
-      glyphs(block, pixelWidth, pixelHeight, dpr, whiteMask, blackMask, hidden),
+      glyphs(block, pixelWidth, pixelHeight, dpr, whiteMask, blackMask, hidden)
     );
     const allGlyphs = new Set(samples.flatMap(({ glyphPixels }) => [...glyphPixels]));
     const rows = samples.map((sample) => ({
