@@ -221,7 +221,16 @@ async function measure() {
   if (!["http:", "https:"].includes(url.protocol)) throw new Error("Use an HTTP or HTTPS URL");
 
   const require = createRequire(import.meta.url);
-  const { chromium } = require(values.playwright ? resolve(values.playwright) : "playwright");
+  let playwrightPath;
+  try {
+    playwrightPath = require.resolve(values.playwright ? resolve(values.playwright) : "playwright");
+  } catch (cause) {
+    throw new Error(
+      "Playwright が見つかりません。--playwright でリポジトリ外にインストールした playwright パッケージのパスを指定してください。",
+      { cause }
+    );
+  }
+  const { chromium } = require(playwrightPath);
   const browser = await chromium.launch({
     channel: values.chrome ? "chrome" : "chromium",
     ignoreDefaultArgs: ["--hide-scrollbars"],
